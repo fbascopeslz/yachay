@@ -1,0 +1,47 @@
+{
+  "name": "yachay-idiomas-originarios",
+  "version": "1.0.0",
+  "description": "Plataforma interactiva para aprender idiomas originarios de Bolivia: Guaraní, Quechua y Aimara",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx live-server --port=3000 --open=/index.html",
+    "dev": "npx live-server --port=3000 --open=/index.html --watch=.",
+    "build": "echo 'Proyecto listo para producción' && echo 'Archivos: index.html, styles.css, script.js'",
+    "test": "echo 'Tests no configurados aún'",
+    "deploy": "echo 'Para deploy: subir archivos HTML, CSS y JS a servidor web'"
+  },
+  "keywords": [
+    "bolivia",
+    "idiomas-originarios",
+    "guarani",
+    "quechua",
+    "aimara",
+    "educacion",
+    "aprendizaje",
+    "cultura",
+    "lenguas-indigenas"
+  ],
+  "author": "Eduardo - Plataforma Educativa Bolivia",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/usuario/yachay-idiomas-originarios.git"
+  },
+  "homepage": "https://usuario.github.io/yachay-idiomas-originarios",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "optionalDependencies": {
+    "prettier": "^3.0.0",
+    "eslint": "^8.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ],
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  }
+}

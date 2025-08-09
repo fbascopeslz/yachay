@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yachay - Plataforma de Idiomas Originarios de Bolivia</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="brand-logo">🌿</div>
+                <div class="brand-text">
+                    <h2>Yachay</h2>
+                    <span>Idiomas Originarios</span>
+                </div>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#inicio" class="nav-link active">Inicio</a>
+                <a href="#idiomas" class="nav-link">Idiomas</a>
+                <a href="#traductor" class="nav-link">Traductor</a>
+                <a href="#cultura" class="nav-link">Cultura</a>
+                <a href="#perfil" class="nav-link">Mi Perfil</a>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Sección Principal -->
+    <section id="inicio" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Aprende los Idiomas Originarios de Bolivia</h1>
+                <p>Descubre y domina el Guaraní, Quechua y Aimara con nuestra plataforma interactiva</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="mostrarConfiguracion()">
+                        <i class="fas fa-play"></i> Comenzar Ahora
+                    </button>
+                    <button class="btn-secondary" onclick="mostrarTraductor()">
+                        <i class="fas fa-language"></i> Traductor
+                    </button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="language-cards">
+                    <div class="language-card guarani" data-aos="fade-left" data-aos-delay="100">
+                        <div class="card-icon">🌿</div>
+                        <h3>Guaraní</h3>
+                        <p class="phrase-native">Mba'eichátapa nde?</p>
+                        <span class="phrase-spanish">¿Cómo estás?</span>
+                        <button class="card-btn" onclick="reproducirAudio('guarani-saludo')">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                    </div>
+                    <div class="language-card quechua" data-aos="fade-left" data-aos-delay="200">
+                        <div class="card-icon">⛰️</div>
+                        <h3>Quechua</h3>
+                        <p class="phrase-native">Imaynalla kanki?</p>
+                        <span class="phrase-spanish">¿Cómo estás?</span>
+                        <button class="card-btn" onclick="reproducirAudio('quechua-saludo')">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                    </div>
+                    <div class="language-card aimara" data-aos="fade-left" data-aos-delay="300">
+                        <div class="card-icon">☀️</div>
+                        <h3>Aimara</h3>
+                        <p class="phrase-native">Kamisaraki?</p>
+                        <span class="phrase-spanish">¿Cómo estás?</span>
+                        <button class="card-btn" onclick="reproducirAudio('aimara-saludo')">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de Configuración Inicial -->
+    <div id="modalConfiguracion" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModal()">&times;</span>
+            <h2>Personaliza tu Aprendizaje</h2>
+            <form id="formConfiguracion">
+                <div class="form-group">
+                    <label>¿Qué idioma quieres aprender?</label>
+                    <div class="idioma-selection">
+                        <button type="button" class="idioma-btn" data-idioma="guarani">
+                            <i class="fas fa-leaf"></i>
+                            <span>Guaraní</span>
+                        </button>
+                        <button type="button" class="idioma-btn" data-idioma="quechua">
+                            <i class="fas fa-mountain"></i>
+                            <span>Quechua</span>
+                        </button>
+                        <button type="button" class="idioma-btn" data-idioma="aimara">
+                            <i class="fas fa-sun"></i>
+                            <span>Aimara</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>¿Cuál es tu nivel actual?</label>
+                    <select id="nivel" required>
+                        <option value="">Selecciona tu nivel</option>
+                        <option value="principiante">Principiante - Nunca he estudiado</option>
+                        <option value="basico">Básico - Conozco algunas palabras</option>
+                        <option value="intermedio">Intermedio - Puedo formar frases simples</option>
+                        <option value="avanzado">Avanzado - Puedo mantener conversaciones</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>¿Cuánto tiempo tienes para estudiar diariamente?</label>
+                    <select id="tiempo" required>
+                        <option value="">Selecciona tu tiempo disponible</option>
+                        <option value="5">5 minutos - Repaso rápido</option>
+                        <option value="15">15 minutos - Sesión ligera</option>
+                        <option value="30">30 minutos - Sesión completa</option>
+                        <option value="60">1 hora - Sesión intensiva</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-primary full-width">
+                    <i class="fas fa-rocket"></i> ¡Empezar mi Viaje!
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sección de Idiomas -->
+    <section id="idiomas" class="idiomas-section">
+        <div class="container">
+            <h2>Elige tu Idioma</h2>
+            <div class="idiomas-grid">
+                <div class="idioma-card" onclick="iniciarLecciones('guarani')" data-idioma="guarani">
+                    <div class="idioma-header">
+                        <div class="idioma-icon">🌿</div>
+                        <div class="idioma-stats">
+                            <span class="lecciones-count">12 lecciones</span>
+                            <span class="tiempo-estimado">~2 horas</span>
+                        </div>
+                    </div>
+                    <h3>Guaraní</h3>
+                    <p>Idioma de las tierras bajas del oriente boliviano</p>
+                    <div class="progreso-container">
+                        <div class="progreso-bar">
+                            <div class="progreso" data-progreso="0"></div>
+                        </div>
+                        <span class="progreso-text">0% completado</span>
+                    </div>
+                    <button class="idioma-action-btn">
+                        <i class="fas fa-play"></i> Continuar
+                    </button>
+                </div>
+                
+                <div class="idioma-card" onclick="iniciarLecciones('quechua')" data-idioma="quechua">
+                    <div class="idioma-header">
+                        <div class="idioma-icon">⛰️</div>
+                        <div class="idioma-stats">
+                            <span class="lecciones-count">15 lecciones</span>
+                            <span class="tiempo-estimado">~2.5 horas</span>
+                        </div>
+                    </div>
+                    <h3>Quechua</h3>
+                    <p>Idioma ancestral de los Andes bolivianos</p>
+                    <div class="progreso-container">
+                        <div class="progreso-bar">
+                            <div class="progreso" data-progreso="0"></div>
+                        </div>
+                        <span class="progreso-text">0% completado</span>
+                    </div>
+                    <button class="idioma-action-btn">
+                        <i class="fas fa-play"></i> Continuar
+                    </button>
+                </div>
+                
+                <div class="idioma-card" onclick="iniciarLecciones('aimara')" data-idioma="aimara">
+                    <div class="idioma-header">
+                        <div class="idioma-icon">☀️</div>
+                        <div class="idioma-stats">
+                            <span class="lecciones-count">14 lecciones</span>
+                            <span class="tiempo-estimado">~2.3 horas</span>
+                        </div>
+                    </div>
+                    <h3>Aimara</h3>
+                    <p>Idioma del altiplano y la cultura milenaria</p>
+                    <div class="progreso-container">
+                        <div class="progreso-bar">
+                            <div class="progreso" data-progreso="0"></div>
+                        </div>
+                        <span class="progreso-text">0% completado</span>
+                    </div>
+                    <button class="idioma-action-btn">
+                        <i class="fas fa-play"></i> Continuar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección del Traductor -->
+    <section id="traductor" class="traductor-section">
+        <div class="container">
+            <h2>Traductor de Idiomas Originarios</h2>
+            <div class="traductor-container">
+                <div class="traductor-input">
+                    <div class="idioma-selector">
+                        <select id="idiomaOrigen">
+                            <option value="es">Español</option>
+                            <option value="guarani">Guaraní</option>
+                            <option value="quechua">Quechua</option>
+                            <option value="aimara">Aimara</option>
+                        </select>
+                    </div>
+                    <textarea id="textoOrigen" placeholder="Escribe aquí para traducir..."></textarea>
+                </div>
+                
+                <button class="btn-translate" onclick="intercambiarIdiomas()">
+                    <i class="fas fa-exchange-alt"></i>
+                </button>
+                
+                <div class="traductor-output">
+                    <div class="idioma-selector">
+                        <select id="idiomaDestino">
+                            <option value="guarani">Guaraní</option>
+                            <option value="quechua">Quechua</option>
+                            <option value="aimara">Aimara</option>
+                            <option value="es">Español</option>
+                        </select>
+                    </div>
+                    <textarea id="textoDestino" placeholder="Traducción aparecerá aquí..." readonly></textarea>
+                </div>
+            </div>
+            <button class="btn-primary" onclick="traducir()">
+                <i class="fas fa-language"></i> Traducir
+            </button>
+        </div>
+    </section>
+
+    <!-- Sección Cultural -->
+    <section id="cultura" class="cultura-section">
+        <div class="container">
+            <h2>Riqueza Cultural de Bolivia</h2>
+            <div class="cultura-grid">
+                <article class="cultura-card" data-cultura="guarani">
+                    <div class="cultura-image">
+                        <div class="cultura-overlay">
+                            <span class="cultura-region">Tierras Bajas</span>
+                        </div>
+                        <div class="cultura-icon">🌿</div>
+                    </div>
+                    <div class="cultura-content">
+                        <h3>Pueblo Guaraní</h3>
+                        <p>Descubre la rica tradición del pueblo guaraní, sus costumbres ancestrales y su conexión profunda con la naturaleza.</p>
+                        <div class="cultura-features">
+                            <span class="feature-tag">Ñande Reko</span>
+                            <span class="feature-tag">Medicina Natural</span>
+                            <span class="feature-tag">Chaco</span>
+                        </div>
+                        <button class="btn-secondary" onclick="mostrarCultura('guarani')">
+                            <i class="fas fa-book-open"></i> Explorar Cultura
+                        </button>
+                    </div>
+                </article>
+                
+                <article class="cultura-card" data-cultura="quechua">
+                    <div class="cultura-image">
+                        <div class="cultura-overlay">
+                            <span class="cultura-region">Andes</span>
+                        </div>
+                        <div class="cultura-icon">⛰️</div>
+                    </div>
+                    <div class="cultura-content">
+                        <h3>Pueblo Quechua</h3>
+                        <p>Explora la herencia del gran Imperio Incaico y las tradiciones que perduran en los Andes bolivianos.</p>
+                        <div class="cultura-features">
+                            <span class="feature-tag">Sumak Kawsay</span>
+                            <span class="feature-tag">Ayni</span>
+                            <span class="feature-tag">Pachamama</span>
+                        </div>
+                        <button class="btn-secondary" onclick="mostrarCultura('quechua')">
+                            <i class="fas fa-book-open"></i> Explorar Cultura
+                        </button>
+                    </div>
+                </article>
+                
+                <article class="cultura-card" data-cultura="aimara">
+                    <div class="cultura-image">
+                        <div class="cultura-overlay">
+                            <span class="cultura-region">Altiplano</span>
+                        </div>
+                        <div class="cultura-icon">☀️</div>
+                    </div>
+                    <div class="cultura-content">
+                        <h3>Pueblo Aimara</h3>
+                        <p>Conoce la sabiduría milenaria del pueblo aimara y su profunda filosofía de vida en el altiplano.</p>
+                        <div class="cultura-features">
+                            <span class="feature-tag">Tiempo Circular</span>
+                            <span class="feature-tag">Achachilas</span>
+                            <span class="feature-tag">Minga</span>
+                        </div>
+                        <button class="btn-secondary" onclick="mostrarCultura('aimara')">
+                            <i class="fas fa-book-open"></i> Explorar Cultura
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Lecciones -->
+    <div id="leccionesContainer" class="lecciones-container hidden">
+        <div class="lecciones-header">
+            <button class="btn-back" onclick="cerrarLecciones()">
+                <i class="fas fa-arrow-left"></i> Volver
+            </button>
+            <div class="progreso-leccion">
+                <div class="progreso-bar-leccion">
+                    <div class="progreso-actual" id="progresoLeccion"></div>
+                </div>
+                <span id="progresoTexto">0/10</span>
+            </div>
+        </div>
+        
+        <div class="leccion-content" id="leccionContent">
+            <!-- El contenido de las lecciones se generará dinámicamente -->
+        </div>
+        
+        <div class="lecciones-controls">
+            <button id="btnAnterior" class="btn-secondary" onclick="leccionAnterior()" disabled>
+                <i class="fas fa-chevron-left"></i> Anterior
+            </button>
+            <button id="btnSiguiente" class="btn-primary" onclick="leccionSiguiente()">
+                Siguiente <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Chat Conversacional -->
+    <div id="chatContainer" class="chat-container hidden">
+        <div class="chat-header">
+            <h3>Conversación en <span id="chatIdioma"></span></h3>
+            <button class="btn-close" onclick="cerrarChat()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <!-- Los mensajes aparecerán aquí -->
+        </div>
+        <div class="chat-input">
+            <input type="text" id="chatInputText" placeholder="Escribe tu respuesta...">
+            <button onclick="enviarMensaje()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Notificaciones -->
+    <div id="notificaciones" class="notificaciones-container"></div>
+
+    <!-- Botón flotante para chat -->
+    <button class="chat-fab" onclick="abrirChat()" title="Practicar conversación">
+        <i class="fas fa-comments"></i>
+        <span class="chat-badge hidden" id="chatBadge">1</span>
+    </button>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner hidden">
+        <div class="spinner"></div>
+        <p>Cargando...</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
